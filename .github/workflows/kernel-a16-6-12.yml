@@ -109,7 +109,7 @@ jobs:
       build_channel: ${{ inputs.build_channel }}
       ksu_mode: ${{ inputs.ksu_mode }}
       use_nomount: ${{ inputs.use_nomount || false }}
-      use_zram: true
+      use_zram: false
       use_bbg: ${{ inputs.use_bbg }}
       use_net_enhance: ${{ inputs.use_net_enhance }}
       use_rekernel: ${{ inputs.use_rekernel || false }}
@@ -139,7 +139,7 @@ jobs:
       ksu_cert_hash: ${{ needs.get-ksu-manager.outputs.managerCertHash }}
       version: ${{ inputs.version || '-android16-6-g43b5ab7e247d-abogki561813157-4k' }}
       build_time: ${{ inputs.build_time || 'Tue Sep  8 15:08:49 UTC 2026' }}
-      use_zram: true
+      use_zram: false
       use_bbg: ${{ inputs.use_bbg }}
       use_net_enhance: ${{ inputs.use_net_enhance }}
       use_kpm: ${{ inputs.use_kpm }}
