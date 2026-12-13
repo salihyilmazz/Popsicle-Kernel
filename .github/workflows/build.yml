@@ -813,6 +813,7 @@ jobs:
           [ -L "fs/nomount" ] || nomount_fail "NoMount 集成后 fs/nomount 软链接缺失"
           grep -q 'source "fs/nomount/Kconfig"' fs/Kconfig || nomount_fail "NoMount 集成后 fs/Kconfig 未注册"
           echo "NoMount 集成完成，commit: $(git -C NoMount rev-parse HEAD)"
+          sed -i 's/^\(static struct kobject \*mod_kobj_parent_backup\);/\1 __maybe_unused;/' fs/nomount/nomount.c && grep -n "mod_kobj_parent_backup" fs/nomount/nomount.c
 
           if ! grep -q '^CONFIG_NOMOUNT=y' "$DEFCONFIG"; then
             echo "CONFIG_NOMOUNT=y" >> "$DEFCONFIG"
